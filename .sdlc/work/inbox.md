@@ -7,24 +7,13 @@
 > put forward what's next. `/sdlc:intent` promotes a seed into a change and tags it `[building]`;
 > that change's commit deletes the entry, and history keeps it.
 
-## [2026-10-25-1] [nit] fetch-shapefiles.sh prints a git "fatal" outside a checkout
+## [2026-11-07-1] [nit] fetch-shapefiles.sh needs the network even with a good staging copy
 
-Run from a downloaded ZIP (no `.git`), `git rev-parse` prints `fatal: not a git repository` and
-the staging path resolves relative to the cwd; the release download still runs.
-
-Theme: robustness
-Paths: scripts/fetch-shapefiles.sh
-Cost: S
-Value: low
-Raised by: 012-build-from-psgc-releases (correctness)
-
-## [2026-10-25-2] [nit] Staging SHA256SUMS isn't checked against meta.json's sha256sums
-
-A staging copy is verified against its own `SHA256SUMS`; `meta.json` records that file's hash
-(`sha256sums`), which would anchor it to the release.
+A cache miss downloads the release's SHA256SUMS before looking at staging, so a build with no
+network fails where it used to copy from staging.
 
 Theme: robustness
 Paths: scripts/fetch-shapefiles.sh
 Cost: S
 Value: low
-Raised by: 012-build-from-psgc-releases (correctness)
+Raised by: 019-psgc-v1-0-1-manila-submuns (correctness)

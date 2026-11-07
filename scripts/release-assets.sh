@@ -14,6 +14,10 @@ BUILD="${BUILD_ROOT:-$ROOT}/$QUARTER"
 DIST="$ROOT/dist/$TAG"
 
 [ -d "$BUILD" ] || { echo "$BUILD missing: run build-quarter.sh $SRC_TAG $QUARTER first" >&2; exit 1; }
+# A quarter can be built from more than one source release; the build must be latest/'s.
+BUILD_TAG=$(jq -r .tag "$BUILD/build.json")
+[ "$BUILD_TAG" = "$SRC_TAG" ] || {
+  echo "refusing: $BUILD was built from $BUILD_TAG, latest/ from $SRC_TAG" >&2; exit 1; }
 for fmt in geojson topojson; do
   for level in country islandgroups regions provdists municities; do
     for res in medres lowres; do

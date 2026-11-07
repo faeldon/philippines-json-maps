@@ -33,14 +33,16 @@ scripts/sample-maps.sh                    # redraws the README's images/ from la
 `build-quarter.sh` runs the five level scripts in order (country, islandgroups, regions,
 provdists, municities; each takes the same `TAG QUARTER` and prints its usage without them) and writes
 `<quarter>/build.json`. Each script first runs `scripts/fetch-shapefiles.sh <tag> <quarter>`,
-which puts the release's zips and CSVs in `scripts/processed/<quarter>/` (gitignored), copied
-from `../philippines-psgc-shapefiles/release-staging/<quarter>/` when that verifies
-(`PSGC_STAGING` overrides it) and otherwise downloaded from the release, then checked against
-`SHA256SUMS`. Each script `rm -rf`s its level's output before writing it. municities takes the
+which puts the release's zips and CSVs in `scripts/processed/<quarter>/` (gitignored, reused only
+for the tag its `TAG` file records: a quarter can have several source releases, as 2026-3q has
+v1.0.0 and v1.0.1), copied from `../philippines-psgc-shapefiles/release-staging/<quarter>/` when
+its `SHA256SUMS` is the release's (`PSGC_STAGING` overrides it) and otherwise downloaded, then
+checked against that `SHA256SUMS`. Each script `rm -rf`s its level's output before writing it. municities takes the
 longest; it builds `JOBS` municipalities at once (default: every core). `publish-latest.sh`
 refuses a build whose file counts don't match the release CSVs, and keeps the manifest's
 `version`, which only `/sdlc:release` changes. `release-assets.sh` refuses a build directory
-whose medres or lowres differs from `latest/`, so one built before a level existed can't release.
+whose medres or lowres differs from `latest/`, so one built before a level existed can't release,
+and one whose `build.json` names another source tag than `latest/manifest.json`.
 
 Releases: `/sdlc:release` bumps `latest/manifest.json`'s version and tags `v<version>`; its
 `release.prepare` (`scripts/release-assets.sh`) zips the quarter's build directory, hires

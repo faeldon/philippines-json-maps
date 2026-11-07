@@ -37,7 +37,7 @@ build_municity() {
   set -euo pipefail
   f=$1
   echo "[BGYSUBMUNS] Processing $f"
-  # geom_src = 'none' rows have no shape (Manila's sub-municipalities); their barangays do.
+  # geom_src = 'none' rows have no shape (four barangays in 1206317000 and 1903617000 as of v1.0.1).
   ogr2ogr -mapFieldType Date=String -where "adm3_psgc=$f AND geom_src <> 'none'" -t_srs "EPSG:4326" -f GeoJSON $GEOJSON/bgysubmuns-municity-${f}.json $SHAPEFILE/municities/PH_Adm4_BgySubMuns.shp
 
   mapshaper $GEOJSON/bgysubmuns-municity-${f}.json -simplify 10% keep-shapes -o format=geojson id-field=adm4_psgc $GEOJSON/hires/bgysubmuns-municity-${f}.0.1.json

@@ -5,7 +5,8 @@
 # Usage: fetch-shapefiles.sh <release tag> <quarter>    e.g. psgc-2023-4q 2023-4q
 #
 # Copies from a local release-staging/<quarter>/ checkout of the shapefiles repo when one exists
-# and verifies (PSGC_STAGING overrides where to look), else downloads from the GitHub release.
+# and its SHA256SUMS is the release's (PSGC_STAGING overrides where to look), else downloads from
+# the GitHub release.
 set -euo pipefail
 
 TAG="$1"
@@ -33,22 +34,37 @@ verified() {
 }
 
 mkdir -p "$DEST"
-if verified "$DEST"; then
-  echo "[FETCH] $QUARTER: verified in $DEST, nothing fetched"
+# A quarter can have more than one release (v1.0.1 corrected v1.0.0's 2026-3q), so the cache
+# counts only for the tag it was fetched from, recorded in $DEST/TAG.
+if [ "$(cat "$DEST/TAG" 2>/dev/null)" = "$TAG" ] && verified "$DEST"; then
+  echo "[FETCH] $QUARTER: $TAG verified in $DEST, nothing fetched"
   exit 0
 fi
+rm -f "$DEST/TAG"
 
-# The shapefiles repo checked out beside this repo's main checkout (works from a worktree too).
-MAIN="$(dirname "$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir)")"
+# The release's own SHA256SUMS anchors whatever is copied or downloaded to that release.
+SUMS="$(mktemp)"
+trap 'rm -f "$SUMS"' EXIT
+curl -fsSL -o "$SUMS" "$RELEASE/SHA256SUMS"
+
+# The shapefiles repo checked out beside this repo's main checkout (works from a worktree too);
+# outside a checkout (a downloaded ZIP), beside this one.
+if COMMON="$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)"; then
+  MAIN="$(dirname "$COMMON")"
+else
+  MAIN="$ROOT"
+fi
 STAGING="${PSGC_STAGING:-$MAIN/../philippines-psgc-shapefiles/release-staging}/$QUARTER"
 
 if [ -f "$STAGING/meta.json" ] \
   && [ "$(jq -r .publication "$STAGING/meta.json")" = "$QUARTER" ] \
+  && cmp -s "$STAGING/SHA256SUMS" "$SUMS" \
   && verified "$STAGING"; then
   for f in SHA256SUMS "${FILES[@]}"; do cp "$STAGING/$f" "$DEST/$f"; done
   echo "[FETCH] $QUARTER: copied from staging $STAGING"
 else
-  for f in SHA256SUMS "${FILES[@]}"; do curl -fsSL -o "$DEST/$f" "$RELEASE/$f"; done
+  cat "$SUMS" > "$DEST/SHA256SUMS"
+  for f in "${FILES[@]}"; do curl -fsSL -o "$DEST/$f" "$RELEASE/$f"; done
   echo "[FETCH] $QUARTER: downloaded from release $TAG"
 fi
 
@@ -59,4 +75,5 @@ if ! verified "$DEST"; then
   done
   exit 1
 fi
-echo "[FETCH] $QUARTER: ${#FILES[@]} files verified against SHA256SUMS"
+echo "$TAG" > "$DEST/TAG"
+echo "[FETCH] $QUARTER: ${#FILES[@]} files verified against $TAG's SHA256SUMS"

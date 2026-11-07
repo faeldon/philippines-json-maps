@@ -77,6 +77,11 @@ the simplification (`provdists-region-200000000`); the country file's object is
   shape, `dissolved` for the union of barangays PSA has merged, and `plotted` for a barangay
   plotted from the bearings and distances of the law that created it. Barangays the source has no
   shape for are left out.
+- **Manila's file holds its sub-municipalities too.** `bgysubmuns-municity-1380600000` has Manila's
+  14 sub-municipalities (`geo_level` `SubMun`, `1380601000` Tondo I/II to `1380614000` Santa Ana),
+  each `dissolved` from its barangays, so they overlap the barangays (`geo_level` `Bgy`) in the
+  same file. To colour or total by barangay, keep `geo_level == "Bgy"`. A barangay's
+  sub-municipality is its code with the last three digits zeroed (`1380601001` → `1380601000`).
 - **Codes changed in 3Q 2026.** The Negros Island Region (`1800000000`) was created from Negros
   Occidental, Negros Oriental and Siquijor, and Sulu moved to Region IX, so their codes changed
   (e.g. `604500000` → `1804500000`, `1906600000` → `906600000`), and with them the names of their

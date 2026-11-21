@@ -24,5 +24,8 @@
       "Bash(uv run --quiet --script */scripts/sdlc.py nits *)",
       "Bash(uv run --quiet --script */scripts/sdlc.py answers *)"
     ]
+  },
+  "enabledPlugins": {
+    "sdlc@sdlc": true
   }
 }

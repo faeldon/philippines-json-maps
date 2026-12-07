@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.13.0",
   "config_keys": [
     "archive.command",
     "archive.target",
@@ -7,6 +7,7 @@
     "commands.build_when",
     "commands.check",
     "commands.close_cleanup",
+    "commands.close_cleanup_runs",
     "commands.close_list",
     "commands.scan",
     "commands.worktree_setup",
@@ -14,37 +15,50 @@
     "docs.direction",
     "docs.explore",
     "docs.health",
+    "docs.insights",
     "docs.policy",
     "docs.process",
     "docs.product",
     "docs.project",
     "docs.read_before_design",
     "docs.review",
+    "docs.reviewed",
+    "git.attribution",
     "git.base",
+    "git.nudge_after_changes",
+    "git.push",
     "metrics.idle_minutes",
     "metrics.stop_allowance",
     "metrics.transcripts",
     "release.after_bump",
     "release.changelog",
     "release.deprecations",
+    "release.due_after_changes",
+    "release.due_after_days",
     "release.prepare",
     "release.publish",
     "release.remote",
     "release.tag",
     "release.version_files",
     "retro.after_releases",
-    "retro.evidence"
+    "retro.doc_paths",
+    "retro.evidence",
+    "retro.indicators",
+    "retro.test_paths",
+    "retro.test_times",
+    "review.irreversible",
+    "review.sensitive"
   ],
   "docs": {
     "process": {
       "path": ".sdlc/SDLC.md",
       "layout": "answers",
-      "guide": "sha256:d893bfba47ad02ba"
+      "guide": "sha256:49d1de71eb3c9ecc"
     },
     "review": {
       "path": ".sdlc/REVIEW.md",
       "layout": "answers",
-      "guide": "sha256:0a75923e261b8fc1"
+      "guide": "sha256:568a6d44297756e8"
     },
     "product": {
       "path": ".sdlc/PRODUCT.md",
@@ -59,17 +73,22 @@
     }
   },
   "templates": {
+    "changelog.md": "sha256:48b581908d580275",
     "checks.md": "sha256:d4ba97e6351ca8b5",
-    "direction.md": "sha256:a0a6652daa7e6765",
-    "inbox.md": "sha256:97a3b22b5151ebba",
+    "direction.md": "sha256:c5ad891b8c064f84",
+    "findings.md": "sha256:c95ac4fbe44e63ba",
+    "inbox.md": "sha256:77c328fccf86dfd3",
     "intent.md": "sha256:bfb0464c4b5e5f71",
     "issue.md": "sha256:8244f74828b145b1",
     "notes.md": "sha256:b7a4be5bca95078c",
     "plan.md": "sha256:c8f2e95ebf1071df",
-    "spec.md": "sha256:44e198408d01b8a0"
+    "retro.md": "sha256:8e93d7de4549d43a",
+    "spec.md": "sha256:700e676d1ec5ee22"
   },
   "created": [
     ".claude/settings.json",
+    ".github/ISSUE_TEMPLATE/sdlc-bug.yml",
+    ".github/ISSUE_TEMPLATE/sdlc-request.yml",
     ".sdlc/PRODUCT.md",
     ".sdlc/REVIEW.md",
     ".sdlc/SDLC.md",
@@ -77,5 +96,6 @@
     "AGENTS.md",
     "CLAUDE.md"
   ],
-  "gitignore_line": true
+  "gitignore_line": true,
+  "attribution": true
 }
